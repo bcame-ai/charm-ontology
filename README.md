@@ -1,5 +1,5 @@
 # CHARM ontology
-
+0.1.0
 Formal vocabulary of the CHARM toolkit (Cultural Heritage Assessment & Risk Mitigation Toolkit, sensorless), published with deliverable D2-WP2 of HE-RMES Action 1.1.2 (task VSM-MODEL-DATF, Bcame s.r.l.).
 
 | Folder | Content |
