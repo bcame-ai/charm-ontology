@@ -1,0 +1,113 @@
+@prefix :        <https://bcame.github.io/charm-ontology/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
+
+<https://bcame.github.io/charm-ontology/ns> a owl:Ontology ;
+    dcterms:title "CHARM ontology of assets, sensors and virtual sensors"@en ;
+    dcterms:description "Conceptual vocabulary of the CHARM toolkit (Cultural Heritage Assessment & Risk Mitigation Toolkit, sensorless): cultural assets, physical and virtual sensors, validator models, measurements, thresholds and reference ranges. Aligned with SOSA/SSN."@en ;
+    dcterms:creator "Bcame s.r.l." ;
+    dcterms:created "2026-12-15"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Deliverable D2-WP2, HE-RMES Action 1.1.2, task VSM-MODEL-DATF. Terms follow the implemented PostgreSQL tables and MongoDB collections."@en .
+
+# ---------- Sensors ----------
+:Sensor a owl:Class ; rdfs:subClassOf sosa:Sensor ; rdfs:label "Sensor"@en ;
+    rdfs:comment "Any data source registered in the middleware (collection sensors_configuration), hardware or software, identified by sensor_id and published on the topic bcame.charm/Device/{sensor_id}."@en .
+:PhysicalSensor a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Physical sensor"@en ;
+    rdfs:comment "Data source bound to a physical device."@en .
+:VirtualSensor a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Virtual sensor"@en ;
+    rdfs:comment "Data source with no hardware of its own, publishing values computed by software (virtual device, vdevice)."@en .
+:VideoDevice a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Video device"@en ;
+    rdfs:comment "Data source providing images or video streams, including mobile cameras."@en .
+[] a owl:AllDisjointClasses ; owl:members ( :PhysicalSensor :VirtualSensor :VideoDevice ) .
+
+# ---------- Validator model ----------
+:ValidatorModel a owl:Class ; rdfs:label "Validator model"@en ;
+    rdfs:comment "Declares the fields a sensor produces (collection sensors_models_model); a message is stored only if it satisfies it."@en .
+:Field a owl:Class ; rdfs:label "Field"@en ;
+    rdfs:comment "Named, typed value declared by a validator model, with an optional flag and a default."@en .
+:Normalizer a owl:Class ; rdfs:label "Normalizer"@en ;
+    rdfs:comment "Turns an incoming message into the fields of the model."@en .
+:JsonNormalizer a owl:Class ; rdfs:subClassOf :Normalizer ; rdfs:label "JSON normalizer"@en .
+:XmlNormalizer a owl:Class ; rdfs:subClassOf :Normalizer ; rdfs:label "XML normalizer"@en .
+:TopicFieldNormalizer a owl:Class ; rdfs:subClassOf :Normalizer ; rdfs:label "Topic-field normalizer"@en ;
+    rdfs:comment "Takes a value from a segment of the topic."@en .
+:CustomFieldNormalizer a owl:Class ; rdfs:subClassOf :Normalizer ; rdfs:label "Custom-field normalizer"@en .
+:StorageStrategy a owl:Class ; rdfs:label "Storage strategy"@en ;
+    rdfs:comment "Policy for persisting the values of a sensor: direct, collected, or notification-driven."@en .
+:DirectStorage a owl:Class ; rdfs:subClassOf :StorageStrategy ; rdfs:label "Direct storage"@en .
+:CollectStorage a owl:Class ; rdfs:subClassOf :StorageStrategy ; rdfs:label "Collect storage"@en .
+:NotificationStorage a owl:Class ; rdfs:subClassOf :StorageStrategy ; rdfs:label "Notification storage"@en .
+
+# ---------- Measurements, thresholds ----------
+:Measurement a owl:Class ; rdfs:subClassOf sosa:Observation ; rdfs:label "Measurement"@en ;
+    rdfs:comment "Time-stamped record of the fields produced by a sensor (collection charm_devices_data_history)."@en .
+:Threshold a owl:Class ; rdfs:label "Threshold"@en ;
+    rdfs:comment "Rule on a field of a sensor (collection sensors_thresholds)."@en .
+:Notification a owl:Class ; rdfs:label "Notification"@en ;
+    rdfs:comment "Notification generated when a threshold is crossed (collection sensors_thresholds_notification)."@en .
+:ErrorRecord a owl:Class ; rdfs:label "Error record"@en ;
+    rdfs:comment "Message rejected by validation (collection error)."@en .
+
+# ---------- Assets ----------
+:Asset a owl:Class ; rdfs:label "Asset"@en ; rdfs:comment "Cultural asset (table beni)."@en .
+:AssetSensorLink a owl:Class ; rdfs:label "Asset-sensor link"@en ; rdfs:comment "Association between an asset and a sensor, with the sensor position (table beni_sensori)."@en .
+:Position a owl:Class ; rdfs:label "Position"@en ; rdfs:comment "Where a sensor is placed with respect to an asset."@en .
+:ReferenceRange a owl:Class ; rdfs:label "Reference range"@en ; rdfs:comment "Acceptable minimum and maximum of a parameter for an asset (table beni_riferimenti)."@en .
+:SensitivityCategory a owl:Class ; rdfs:label "Sensitivity category"@en ; rdfs:comment "Category used to choose the conservation profile of an asset."@en .
+
+:teca a :Position ; rdfs:label "teca (in the showcase)"@it .
+:aContatto a :Position ; rdfs:label "a contatto (in contact)"@it .
+:ambiente a :Position ; rdfs:label "ambiente (in the room)"@it .
+:esterno a :Position ; rdfs:label "esterno (outdoors)"@it .
+:organico a :SensitivityCategory ; rdfs:label "organico"@it .
+:igroscopico a :SensitivityCategory ; rdfs:label "igroscopico"@it .
+:carta a :SensitivityCategory ; rdfs:label "carta"@it .
+:metallo a :SensitivityCategory ; rdfs:label "metallo"@it .
+:pietra a :SensitivityCategory ; rdfs:label "pietra"@it .
+:ceramica a :SensitivityCategory ; rdfs:label "ceramica"@it .
+:vetro a :SensitivityCategory ; rdfs:label "vetro"@it .
+:misto a :SensitivityCategory ; rdfs:label "misto"@it .
+
+# ---------- Object properties ----------
+:hasModel a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Sensor ; rdfs:range :ValidatorModel ; rdfs:label "has model"@en .
+:declaresField a owl:ObjectProperty ; rdfs:domain :ValidatorModel ; rdfs:range :Field ; rdfs:label "declares field"@en .
+:usesNormalizer a owl:ObjectProperty ; rdfs:domain :Sensor ; rdfs:range :Normalizer ; rdfs:label "uses normalizer"@en .
+:hasStorageStrategy a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Sensor ; rdfs:range :StorageStrategy ; rdfs:label "has storage strategy"@en .
+:producesMeasurement a owl:ObjectProperty ; rdfs:subPropertyOf sosa:madeObservation ; rdfs:domain :Sensor ; rdfs:range :Measurement ; owl:inverseOf :producedBy ; rdfs:label "produces measurement"@en .
+:producedBy a owl:ObjectProperty ; rdfs:subPropertyOf sosa:madeBySensor ; rdfs:label "produced by"@en .
+:hasThreshold a owl:ObjectProperty ; rdfs:domain :Sensor ; rdfs:range :Threshold ; rdfs:label "has threshold"@en .
+:onField a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Threshold ; rdfs:range :Field ; rdfs:label "on field"@en .
+:triggersNotification a owl:ObjectProperty ; rdfs:domain :Threshold ; rdfs:range :Notification ; rdfs:label "triggers notification"@en .
+:linkAsset a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :AssetSensorLink ; rdfs:range :Asset ; rdfs:label "link asset"@en .
+:linkSensor a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :AssetSensorLink ; rdfs:range :Sensor ; rdfs:label "link sensor"@en .
+:atPosition a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :AssetSensorLink ; rdfs:range :Position ; rdfs:label "at position"@en .
+:hasReferenceRange a owl:ObjectProperty ; rdfs:domain :Asset ; rdfs:range :ReferenceRange ; rdfs:label "has reference range"@en .
+:constrainsField a owl:ObjectProperty ; rdfs:domain :ReferenceRange ; rdfs:range :Field ; rdfs:label "constrains field"@en ; rdfs:comment "Optional: the field named by parametro."@en .
+:hasSensitivityCategory a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Asset ; rdfs:range :SensitivityCategory ; rdfs:label "has sensitivity category"@en .
+:rejectedFrom a owl:ObjectProperty ; rdfs:domain :ErrorRecord ; rdfs:range :Sensor ; rdfs:label "rejected from"@en .
+
+# ---------- Datatype properties ----------
+:sensorId a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Sensor ; rdfs:range xsd:string ; rdfs:label "sensor_id"@en .
+:topic a owl:DatatypeProperty ; rdfs:domain :Sensor ; rdfs:range xsd:string ; rdfs:label "topic"@en .
+:fieldName a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Field ; rdfs:range xsd:string ; rdfs:label "name"@en .
+:fieldType a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Field ; rdfs:range xsd:string ; rdfs:label "type"@en .
+:isOptional a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Field ; rdfs:range xsd:boolean ; rdfs:label "optional"@en .
+:defaultValue a owl:DatatypeProperty ; rdfs:domain :Field ; rdfs:range xsd:string ; rdfs:label "default"@en .
+:notificationType a owl:DatatypeProperty ; rdfs:domain :ValidatorModel ; rdfs:range xsd:string ; rdfs:label "notification_type"@en .
+:timestamp a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:dateTime ; rdfs:label "timestamp"@en .
+:assetName a owl:DatatypeProperty ; rdfs:domain :Asset ; rdfs:range xsd:string ; rdfs:label "nome"@it .
+:location a owl:DatatypeProperty ; rdfs:domain :Asset ; rdfs:range xsd:string ; rdfs:label "ubicazione"@it .
+:conservationState a owl:DatatypeProperty ; rdfs:domain :Asset ; rdfs:range xsd:string ; rdfs:label "stato"@it .
+:material a owl:DatatypeProperty ; rdfs:domain :Asset ; rdfs:range xsd:string ; rdfs:label "materiale"@it .
+:catalogueRef a owl:DatatypeProperty ; rdfs:domain :Asset ; rdfs:range xsd:string ; rdfs:label "riferimento_catalogo"@it .
+:parameter a owl:DatatypeProperty ; rdfs:domain :ReferenceRange ; rdfs:range xsd:string ; rdfs:label "parametro"@it .
+:minValue a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :ReferenceRange ; rdfs:range xsd:decimal ; rdfs:label "valore_min"@it .
+:maxValue a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :ReferenceRange ; rdfs:range xsd:decimal ; rdfs:label "valore_max"@it .
+:unit a owl:DatatypeProperty ; rdfs:domain :ReferenceRange ; rdfs:range xsd:string ; rdfs:label "unita"@it .
+:source a owl:DatatypeProperty ; rdfs:domain :ReferenceRange ; rdfs:range xsd:string ; rdfs:label "fonte"@it .
