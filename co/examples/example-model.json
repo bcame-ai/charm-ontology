@@ -1,0 +1,4 @@
+{ "name": "temperature-humidity", "notification_type": "threshold",
+  "fields": [ {"name": "temperature", "type": "number"},
+              {"name": "humidity", "type": "number"},
+              {"name": "battery", "type": "number", "optional": true, "default": 100} ] }

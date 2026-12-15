@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "CHARM ontology of assets, sensors and virtual sensors"
+message: "If you use this ontology, please cite it."
+authors:
+  - name: "Bcame s.r.l."
+version: 0.1.0
+date-released: 2026-12-15
+license: CC-BY-4.0
