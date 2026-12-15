@@ -1,4 +1,4 @@
-@prefix :    <https://bcame.github.io/charm-ontology/ns#> .
+@prefix :    <https://bcame-ai.github.io/charm-ontology/ns#> .
 @prefix ex:  <https://example.org/data/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 

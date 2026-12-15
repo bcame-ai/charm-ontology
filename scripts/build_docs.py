@@ -3,7 +3,7 @@
 Run from the repository root. Download links are absolute (BASE)."""
 import html, rdflib
 from rdflib import RDF, RDFS, OWL, Namespace
-C = Namespace("https://bcame.github.io/charm-ontology/ns#")
+C = Namespace("https://bcame-ai.github.io/charm-ontology/ns#")
 BASE = "https://bcame-ai.github.io/charm-ontology/"
 g = rdflib.Graph().parse("docs/ontology/charm.ttl")
 def lab(n): 

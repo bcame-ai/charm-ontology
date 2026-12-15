@@ -1,7 +1,7 @@
-@prefix :    <https://bcame.github.io/charm-ontology/ns#> .
+@prefix :    <https://bcame-ai.github.io/charm-ontology/ns#> .
 @prefix sh:  <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix ex:  <https://bcame.github.io/charm-ontology/shapes#> .
+@prefix ex:  <https://bcame-ai.github.io/charm-ontology/shapes#> .
 
 ex:SensorShape a sh:NodeShape ; sh:targetClass :Sensor ;
     sh:property [ sh:path :sensorId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;

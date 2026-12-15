@@ -1,4 +1,4 @@
-@prefix :    <https://bcame.github.io/charm-ontology/ns#> .
+@prefix :    <https://bcame-ai.github.io/charm-ontology/ns#> .
 @prefix ex:  <https://example.org/data/> .
 ex:sX a :VirtualSensor ; :sensorId "sX" .
 ex:r2 a :ReferenceRange ; :parameter "humidity" ; :minValue 70 ; :maxValue 50 .

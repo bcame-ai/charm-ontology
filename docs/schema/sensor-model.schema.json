@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://bcame.github.io/charm-ontology/schema/sensor-model.schema.json",
+  "$id": "https://bcame-ai.github.io/charm-ontology/schema/sensor-model.schema.json",
   "title": "CHARM sensor model",
   "description": "Declaration of a validator model (collection sensors_models_model): the fields a sensor produces.",
   "type": "object",
