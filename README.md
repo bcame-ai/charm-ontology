@@ -4,9 +4,9 @@ Formal vocabulary of the CHARM toolkit (Cultural Heritage Assessment & Risk Miti
 
 | Folder | Content |
 |---|---|
-| `ontology/charm.ttl` | OWL ontology (Turtle), aligned with SOSA/SSN |
-| `shapes/charm-shapes.ttl` | SHACL constraints |
-| `schema/` | JSON Schema of a sensor model and of a sensor message (example) |
+| `docs/ontology/charm.ttl` | OWL ontology (Turtle), aligned with SOSA/SSN |
+| `docs/shapes/charm-shapes.ttl` | SHACL constraints |
+| `docs/schema/` | JSON Schema of a sensor model and of a sensor message (example) |
 | `scripts/` | `validate.py` (checks), `build_docs.py` (HTML docs), `generate_instance_schema.py` (message schema from a model) |
 | `docs/index.html` | Browsable documentation (GitHub Pages: branch `main`, folder `/docs`) |
 | `examples/` | Valid and invalid example data |
