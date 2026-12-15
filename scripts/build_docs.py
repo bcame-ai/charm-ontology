@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build docs/index.html from ontology/charm.ttl (classes, properties, individuals)."""
+"""Build docs/index.html from docs/ontology/charm.ttl (classes, properties, individuals).
+Run from the repository root. Download links are absolute (BASE)."""
 import html, rdflib
 from rdflib import RDF, RDFS, OWL, Namespace
 C = Namespace("https://bcame.github.io/charm-ontology/ns#")
-g = rdflib.Graph().parse("ontology/charm.ttl")
+BASE = "https://bcame-ai.github.io/charm-ontology/"
+g = rdflib.Graph().parse("docs/ontology/charm.ttl")
 def lab(n): 
     l = g.value(n, RDFS.label); return str(l) if l else str(n).split('#')[-1]
 def loc(n): return str(n).split('#')[-1]
@@ -34,6 +36,6 @@ page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CHA
 table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #bbb;padding:6px 8px;vertical-align:top;text-align:left}}th{{background:#17365d;color:#fff}}h1,h2{{color:#17365d}}</style></head><body>
 <h1>CHARM ontology of assets, sensors and virtual sensors</h1>
 <p>Version {html.escape(str(ver))}. Namespace <code>{C}</code>. Bcame s.r.l. &ndash; HE-RMES Action 1.1.2, deliverable D2-WP2 (task VSM-MODEL-DATF). Licence CC BY 4.0.</p>
-<p>Downloads: <a href="../ontology/charm.ttl">charm.ttl</a> &middot; <a href="../shapes/charm-shapes.ttl">SHACL shapes</a> &middot; <a href="../schema/sensor-model.schema.json">JSON Schema of the sensor model</a>.</p>
+<p>Downloads: <a href="{BASE}ontology/charm.ttl">charm.ttl</a> &middot; <a href="{BASE}shapes/charm-shapes.ttl">SHACL shapes</a> &middot; <a href="{BASE}schema/sensor-model.schema.json">JSON Schema of the sensor model</a>.</p>
 {sec('Classes', cls)}{sec('Object properties', op)}{sec('Datatype properties', dp)}{sec('Individuals', ind)}</body></html>"""
 open("docs/index.html", "w", encoding="utf8").write(page); print("docs/index.html")
